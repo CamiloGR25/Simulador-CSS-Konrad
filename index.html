@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador CSS | Frontend</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Saltar al simulador</a>
+
+  <section id="introScreen" class="intro-screen" aria-labelledby="introTitle">
+    <div class="intro-shell">
+      <div class="intro-copy">
+        <span class="eyebrow">Laboratorio frontend</span>
+        <h1 id="introTitle">Simulador CSS: selecciona, estiliza y transforma</h1>
+        <p class="intro-lead">
+          Trabaja sobre una página HTML sin estilos, revisa su estructura, identifica etiquetas,
+          clases e identificadores, escribe CSS y observa cómo cambia la interfaz.
+        </p>
+
+        <div class="selector-help" aria-label="Tipos de selectores CSS que usarás">
+          <div>
+            <code>h1 { }</code>
+            <span>Etiqueta</span>
+          </div>
+          <div>
+            <code>.card { }</code>
+            <span>Clase</span>
+          </div>
+          <div>
+            <code>#main-title { }</code>
+            <span>ID</span>
+          </div>
+          <div>
+            <code>.card p { }</code>
+            <span>Combinado</span>
+          </div>
+        </div>
+
+        <button id="startBtn" class="primary-btn large-btn">
+          Iniciar simulador
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="intro-card" aria-label="Instrucciones de uso">
+        <div class="intro-card-header">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Cómo se usa</span>
+        </div>
+
+        <ol class="steps-list">
+          <li>
+            <strong>Observa la página</strong>
+            <p>Comienza con una vista previa sin estilos para reconocer el estado inicial.</p>
+          </li>
+          <li>
+            <strong>Consulta el HTML</strong>
+            <p>Usa “Ver código HTML” para identificar etiquetas, clases e ID disponibles.</p>
+          </li>
+          <li>
+            <strong>Escribe CSS</strong>
+            <p>Aplica reglas en el editor <code>styles.css</code> usando selectores adecuados.</p>
+          </li>
+          <li>
+            <strong>Valida el reto</strong>
+            <p>Comprueba si la regla escrita cumple el objetivo técnico del ejercicio.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <main id="simulator" class="simulator hidden" aria-labelledby="simulatorTitle">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">Simulador CSS</span>
+        <h1 id="simulatorTitle">Transforma una página HTML usando CSS</h1>
+        <p>Lee el HTML, elige el selector correcto y aplica estilos visuales progresivamente.</p>
+      </div>
+      <button id="restartIntroBtn" class="ghost-btn">Ver instrucciones</button>
+    </header>
+
+    <section id="workspace" class="workspace" aria-label="Área de trabajo del simulador">
+      <aside class="left-panel" aria-labelledby="previewTitle">
+        <div class="panel-header">
+          <div>
+            <h2 id="previewTitle">Vista de trabajo</h2>
+            <p>Alterna entre la página, el código HTML y el modo inspección.</p>
+          </div>
+
+          <div class="view-actions" role="tablist" aria-label="Opciones de visualización">
+            <button id="previewTab" class="tab-btn active" role="tab" aria-selected="true" aria-controls="previewArea">
+              Ver página
+            </button>
+            <button id="htmlTab" class="tab-btn" role="tab" aria-selected="false" aria-controls="htmlArea">
+              Ver código HTML
+            </button>
+            <button id="inspectBtn" class="tab-btn" aria-pressed="false">
+              Inspeccionar
+            </button>
+          </div>
+        </div>
+
+        <div id="previewArea" class="preview-area" role="tabpanel" aria-labelledby="previewTab">
+          <iframe id="previewFrame" title="Vista previa de la página HTML"></iframe>
+        </div>
+
+        <pre id="htmlArea" class="code-area hidden" role="tabpanel" aria-labelledby="htmlTab"><code id="htmlCode"></code></pre>
+
+        <div id="inspectInfo" class="inspect-info hidden" aria-live="polite">
+          Activa “Inspeccionar” y haz clic sobre un elemento de la página para ver posibles selectores CSS.
+        </div>
+      </aside>
+
+      <section class="right-panel" aria-labelledby="editorTitle">
+        <div class="challenge-card">
+          <div class="challenge-meta">
+            <span id="challengeCounter">Reto 1 de 5</span>
+            <span id="challengeType">Selector por etiqueta</span>
+          </div>
+          <h2 id="challengeTitle">Reto</h2>
+          <p id="challengeGoal">Objetivo del reto.</p>
+        </div>
+
+        <div class="editor-header">
+          <div>
+            <h2 id="editorTitle">Archivo: styles.css</h2>
+            <p>Escribe tus reglas CSS en este editor.</p>
+          </div>
+          <button id="resetCssBtn" class="ghost-btn">Limpiar CSS</button>
+        </div>
+
+        <label class="sr-only" for="cssEditor">Editor CSS</label>
+        <textarea id="cssEditor" spellcheck="false" aria-describedby="feedbackBox"></textarea>
+
+        <div class="action-row" aria-label="Acciones del editor CSS">
+          <button id="applyCssBtn" class="primary-btn">Aplicar CSS</button>
+          <button id="validateBtn" class="secondary-btn">Validar reto</button>
+          <button id="hintBtn" class="secondary-btn">Mostrar pista</button>
+          <button id="solutionBtn" class="secondary-btn">Ver solución sugerida</button>
+        </div>
+
+        <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+          Escribe CSS y presiona <strong>Aplicar CSS</strong> para actualizar la vista previa.
+        </div>
+
+        <div class="bottom-nav">
+          <button id="prevChallengeBtn" class="ghost-btn">Reto anterior</button>
+          <button id="nextChallengeBtn" class="primary-btn">Siguiente reto</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
