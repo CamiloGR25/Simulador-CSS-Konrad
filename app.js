@@ -29,6 +29,7 @@ const nextChallengeBtn = document.getElementById("nextChallengeBtn");
 
 let currentChallenge = 0;
 let inspectMode = false;
+let challenges = [];
 
 const pageHtml = `<body>
   <header id="hero" class="hero">
@@ -86,34 +87,74 @@ const baseFrameCss = `
 
 const starterCss = `/* Escribe aquí tus estilos CSS */
 
-/* Selector por etiqueta */
+/* Selectores básicos */
 body {
 
 }
 
-/* Selector por ID */
 #main-title {
 
 }
 
-/* Selector por clase */
 .card {
 
 }
 
-/* Selector combinado */
 .card p {
 
 }
 
-/* Selector por ID */
 #main-button {
+
+}
+
+/* Selectores de mayor dificultad */
+#hero {
+
+}
+
+#content {
+
+}
+
+.card.featured-card {
+
+}
+
+h1,
+h2 {
+
+}
+
+#main-button:hover {
+
+}
+
+:root {
+
+}
+
+* {
+
+}
+
+.hero .hero-text {
+
+}
+
+#footer p {
+
+}
+
+/* Reto responsivo */
+@media (max-width: 600px) {
 
 }
 `;
 
-const challenges = [
+const allChallenges = [
   {
+    level: "Básico",
     type: "Selector por etiqueta",
     title: "Reto 1: estilos generales de la página",
     goal: "Usa el selector por etiqueta body para cambiar la tipografía o el fondo general de la página.",
@@ -126,6 +167,7 @@ const challenges = [
     validate: css => /body\s*\{[^}]*?(font-family|background|background-color)\s*:/is.test(css)
   },
   {
+    level: "Básico",
     type: "Selector por ID",
     title: "Reto 2: destacar un elemento único",
     goal: "Usa el selector #main-title para modificar el título principal de la página.",
@@ -137,6 +179,7 @@ const challenges = [
     validate: css => /#main-title\s*\{[^}]*?(color|font-size)\s*:/is.test(css)
   },
   {
+    level: "Básico",
     type: "Selector por clase",
     title: "Reto 3: crear tarjetas visuales",
     goal: "Usa la clase .card para convertir las secciones en tarjetas reutilizables.",
@@ -151,6 +194,7 @@ const challenges = [
     validate: css => /\.card\s*\{[^}]*?(background|background-color|padding|border-radius|margin)\s*:/is.test(css)
   },
   {
+    level: "Básico",
     type: "Selector combinado",
     title: "Reto 4: ajustar textos dentro de tarjetas",
     goal: "Usa un selector combinado, como .card p, para modificar los párrafos que están dentro de las tarjetas.",
@@ -162,6 +206,7 @@ const challenges = [
     validate: css => /\.card\s+p\s*\{[^}]*?(color|line-height)\s*:/is.test(css)
   },
   {
+    level: "Básico",
     type: "Componente UI",
     title: "Reto 5: estilizar el botón principal",
     goal: "Usa #main-button para transformar el botón en un componente visual moderno.",
@@ -175,6 +220,140 @@ const challenges = [
   cursor: pointer;
 }`,
     validate: css => /#main-button\s*\{[^}]*?(background|background-color)[^}]*?color[^}]*?(padding|border-radius)/is.test(css)
+  },
+  {
+    level: "Intermedio",
+    type: "Selector por ID aplicado a contenedor",
+    title: "Reto 6: diseñar el encabezado principal",
+    goal: "Usa #hero para convertir el encabezado en una sección visual destacada.",
+    hint: "Puedes usar background, padding, border-radius o text-align dentro de #hero.",
+    solution: `#hero {
+  background: linear-gradient(135deg, #2454ff, #00a7b5);
+  color: white;
+  padding: 40px;
+  border-radius: 22px;
+  text-align: center;
+}`,
+    validate: css => /#hero\s*\{[^}]*?(background|background-color)[^}]*?(padding|border-radius|text-align)/is.test(css)
+  },
+  {
+    level: "Intermedio",
+    type: "Layout con CSS",
+    title: "Reto 7: organizar el contenido con layout",
+    goal: "Usa #content para organizar las tarjetas con display flex o grid y separación entre elementos.",
+    hint: "Prueba con display: grid; o display: flex; y agrega gap.",
+    solution: `#content {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}`,
+    validate: css => /#content\s*\{[^}]*?display\s*:\s*(grid|flex)[^}]*?gap\s*:/is.test(css)
+  },
+  {
+    level: "Intermedio",
+    type: "Clase compuesta",
+    title: "Reto 8: diferenciar una tarjeta destacada",
+    goal: "Usa .card.featured-card para aplicar un estilo solo al elemento que tiene ambas clases.",
+    hint: "La clase compuesta se escribe sin espacios: .card.featured-card { ... }",
+    solution: `.card.featured-card {
+  border: 2px solid #2454ff;
+  background-color: #eef2ff;
+}`,
+    validate: css => /\.card\.featured-card\s*\{[^}]*?(border|background|background-color)\s*:/is.test(css)
+  },
+  {
+    level: "Intermedio",
+    type: "Agrupación de selectores",
+    title: "Reto 9: aplicar una misma regla a varios títulos",
+    goal: "Agrupa h1 y h2 para aplicarles una misma característica visual.",
+    hint: "Puedes escribir h1, h2 { color: #2454ff; } para compartir una regla.",
+    solution: `h1,
+h2 {
+  color: #2454ff;
+  font-weight: 800;
+}`,
+    validate: css => /(h1\s*,\s*h2|h2\s*,\s*h1)\s*\{[^}]*?(color|font-weight|font-family)\s*:/is.test(css)
+  },
+  {
+    level: "Intermedio",
+    type: "Pseudoclase",
+    title: "Reto 10: crear un estado hover",
+    goal: "Usa #main-button:hover para cambiar la apariencia del botón cuando el cursor pasa sobre él.",
+    hint: "Las pseudoclases usan dos puntos. Ejemplo: #main-button:hover { background-color: #173cc0; }",
+    solution: `#main-button:hover {
+  background-color: #173cc0;
+  transform: translateY(-2px);
+}`,
+    validate: css => /#main-button:hover\s*\{[^}]*?(background|background-color|transform|opacity)\s*:/is.test(css)
+  },
+  {
+    level: "Avanzado",
+    type: "Variables CSS",
+    title: "Reto 11: definir y usar una variable CSS",
+    goal: "Crea una variable en :root y úsala con var() en algún selector.",
+    hint: "Ejemplo: :root { --color-principal: #2454ff; } y luego color: var(--color-principal);",
+    solution: `:root {
+  --color-principal: #2454ff;
+}
+
+#main-title {
+  color: var(--color-principal);
+}`,
+    validate: css => /:root\s*\{[^}]*?--[a-zA-Z0-9-_]+\s*:/is.test(css) && /var\(\s*--[a-zA-Z0-9-_]+\s*\)/is.test(css)
+  },
+  {
+    level: "Avanzado",
+    type: "Selector universal",
+    title: "Reto 12: controlar el modelo de caja",
+    goal: "Usa el selector universal * para aplicar box-sizing: border-box a todos los elementos.",
+    hint: "El selector universal se escribe con asterisco: * { box-sizing: border-box; }",
+    solution: `* {
+  box-sizing: border-box;
+}`,
+    validate: css => /\*\s*\{[^}]*?box-sizing\s*:\s*border-box\s*;?/is.test(css)
+  },
+  {
+    level: "Avanzado",
+    type: "Selector descendiente específico",
+    title: "Reto 13: ajustar el texto del hero",
+    goal: "Usa .hero .hero-text para modificar únicamente el párrafo introductorio dentro del encabezado.",
+    hint: "El espacio entre selectores indica descendencia: .hero .hero-text { line-height: 1.6; }",
+    solution: `.hero .hero-text {
+  max-width: 620px;
+  margin: 0 auto 20px;
+  line-height: 1.7;
+}`,
+    validate: css => /\.hero\s+\.hero-text\s*\{[^}]*?(line-height|max-width|margin)\s*:/is.test(css)
+  },
+  {
+    level: "Avanzado",
+    type: "Selector descendiente por ID",
+    title: "Reto 14: estilizar solo el texto del pie de página",
+    goal: "Usa #footer p para modificar únicamente el párrafo que está dentro del footer.",
+    hint: "Puedes escribir #footer p { text-align: center; color: #59677d; }",
+    solution: `#footer p {
+  text-align: center;
+  color: #59677d;
+  margin-top: 28px;
+}`,
+    validate: css => /#footer\s+p\s*\{[^}]*?(text-align|color|margin)\s*:/is.test(css)
+  },
+  {
+    level: "Avanzado",
+    type: "Media query",
+    title: "Reto 15: adaptar estilos para pantallas pequeñas",
+    goal: "Crea una media query con max-width para modificar algún estilo cuando la pantalla sea pequeña.",
+    hint: "Ejemplo: @media (max-width: 600px) { body { padding: 12px; } }",
+    solution: `@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  #main-title {
+    font-size: 28px;
+  }
+}`,
+    validate: css => /@media\s*\(\s*max-width\s*:\s*\d+px\s*\)\s*\{[\s\S]*?\{[\s\S]*?:[\s\S]*?\}/is.test(css)
   }
 ];
 
@@ -196,6 +375,27 @@ function buildFrameDocument(userCss = "") {
 </head>
 ${pageHtml}
 </html>`;
+}
+
+function pickRandomChallenges(quantity = 5) {
+  const shuffled = [...allChallenges];
+
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+  }
+
+  return shuffled.slice(0, quantity);
+}
+
+function startNewSession() {
+  challenges = pickRandomChallenges(5);
+  currentChallenge = 0;
+  cssEditor.value = starterCss;
+  loadChallenge(0);
+  renderPreview();
+  showPreview();
+  setFeedback("Nueva sesión iniciada. Se seleccionaron 5 retos aleatorios de un banco total de 15 casos.", "success");
 }
 
 function renderPreview() {
@@ -269,10 +469,14 @@ function showHtml() {
 }
 
 function loadChallenge(index) {
+  if (!challenges.length) {
+    challenges = pickRandomChallenges(5);
+  }
+
   currentChallenge = Math.max(0, Math.min(index, challenges.length - 1));
   const challenge = challenges[currentChallenge];
 
-  challengeCounter.textContent = `Reto ${currentChallenge + 1} de ${challenges.length}`;
+  challengeCounter.textContent = `Reto ${currentChallenge + 1} de ${challenges.length} · ${challenge.level}`;
   challengeType.textContent = challenge.type;
   challengeTitle.textContent = challenge.title;
   challengeGoal.textContent = challenge.goal;
@@ -306,7 +510,7 @@ function insertSolution() {
 startBtn.addEventListener("click", () => {
   introScreen.classList.add("hidden");
   simulator.classList.remove("hidden");
-  renderPreview();
+  startNewSession();
   cssEditor.focus();
 });
 
@@ -381,5 +585,6 @@ cssEditor.addEventListener("keydown", event => {
 
 htmlCode.textContent = pageHtml;
 cssEditor.value = starterCss;
+challenges = pickRandomChallenges(5);
 loadChallenge(0);
 renderPreview();
